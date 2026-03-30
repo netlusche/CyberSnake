@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CyberSnake</title>
+    
+    <!-- Meta Tags -->
+    <meta name="description" content="CyberSnake - A neon retro arcade game. Eat dots, grow long, rule the system.">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="CyberSnake">
+    <meta property="og:description" content="CyberSnake - A neon retro arcade game. Eat dots, grow long, rule the system.">
+    <!-- HINWEIS: Für einige Social Media Plattformen muss hier die absolute URL stehen (z.B. https://deine-domain.de/cybersnake/logo.png) -->
+    <meta property="og:image" content="https://deine-domain.de/cybersnake/logo.png">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="1024">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="CyberSnake">
+    <meta property="twitter:description" content="CyberSnake - A neon retro arcade game. Eat dots, grow long, rule the system.">
+    <meta property="twitter:image" content="https://deine-domain.de/cybersnake/logo.png">
+
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="crt-overlay"></div>
+    
+    <div id="game-container">
+        <!-- Screens -->
+        <div id="splash-screen" class="screen active">
+            <div id="splash-logo-view">
+                <img src="logo.png" alt="CyberSnake Logo" class="game-logo">
+                <h1 class="glitch title-gradient narrow-mobile" data-text="CYBERSNAKE">CYBERSNAKE</h1>
+                <p class="blink subtitle">SYSTEM READY...</p>
+                <p class="instructions">Use Arrow Keys to Move<br>Space to Pause</p>
+            </div>
+            
+            <div id="splash-highscore-view" class="hidden">
+                <h2 class="title-gradient">TOP SYSTEMS</h2>
+                <ul id="splash-highscore-list" class="styled-list">
+                    <!-- Loaded via JS -->
+                </ul>
+            </div>
+            
+            <button id="start-btn" class="cyber-btn">START RUN</button>
+        </div>
+
+        <div id="ui-layer" class="hidden">
+            <div class="score-board">
+                <span>SCORE:</span> <span id="current-score">0</span>
+            </div>
+            <div id="game-canvas-container">
+                <canvas id="gameCanvas" width="500" height="500"></canvas>
+            </div>
+        </div>
+
+        <div id="game-over-screen" class="screen hidden">
+            <h1 class="glitch title-gradient narrow-mobile" data-text="GAME OVER">GAME OVER</h1>
+            <h2>FINAL SCORE: <span id="final-score">0</span></h2>
+            
+            <div id="highscore-entry" class="hidden">
+                <p>NEW HIGHSCORE!</p>
+                <input type="text" id="player-name" maxlength="10" placeholder="ENTER NAME">
+                <button id="submit-score-btn" class="cyber-btn">SUBMIT</button>
+            </div>
+
+            <div id="highscore-list-container">
+                <h3>TOP SYSTEMS</h3>
+                <ul id="highscore-list">
+                    <!-- Loaded via JS -->
+                </ul>
+            </div>
+
+            <button id="restart-btn" class="cyber-btn">REBOOT</button>
+        </div>
+        
+        <!-- Touch Controls -->
+        <div id="touch-controls" class="hidden">
+            <div class="d-pad">
+                <button class="d-btn up" id="btn-up">▲</button>
+                <div class="d-pad-row">
+                    <button class="d-btn left" id="btn-left">◀</button>
+                    <button class="d-btn right" id="btn-right">▶</button>
+                </div>
+                <button class="d-btn down" id="btn-down">▼</button>
+            </div>
+            <div class="actions">
+                <button class="action-btn" id="btn-pause">PAUSE</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="api.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
